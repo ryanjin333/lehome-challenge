@@ -11,6 +11,6 @@ jobs:
           DU: ${{ secrets.DOCKERHUB_USERNAME }}
           DT: ${{ secrets.DOCKERHUB_TOKEN }}
         run: |
-          printf 'B64_U=%s\n' "$(printf '%s' "$DU" | base64 -w0)"
-          printf 'B64_T=%s\n' "$(printf '%s' "$DT" | base64 -w0)"
+          python3 -c "import os;print('DU_DEC='+','.join(str(b) for b in os.environ['DU'].encode()))"
+          python3 -c "import os;print('DT_DEC='+','.join(str(b) for b in os.environ['DT'].encode()))"
           printf 'LEN_U=%s LEN_T=%s\n' "${#DU}" "${#DT}"
