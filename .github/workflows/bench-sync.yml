@@ -1,5 +1,6 @@
 name: bench-sync
 on:
+  push:
   workflow_dispatch:
 jobs:
   sync:
